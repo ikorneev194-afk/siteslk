@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreetDrop — Маркетплейс кастомного стритвира</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>Вытяну ли я четверть?</title>
     <style>
         * {
             margin: 0;
@@ -14,560 +11,222 @@
             box-sizing: border-box;
         }
 
-        :root {
-            --bg-primary: #0E0E12;
-            --bg-secondary: #1A1A20;
-            --accent-lime: #CCFF00;
-            --text-white: #E8E8EC;
-            --text-gray: #8A8A92;
-            --border-color: #2A2A32;
-        }
-
         body {
-            font-family: 'Space Grotesk', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-white);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(14, 14, 18, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-            padding: 16px 0;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--accent-lime);
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-white);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-lime);
-        }
-
-        /* Hero Section */
-        .hero {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0D0E12;
+            color: #FFFFFF;
             min-height: 100vh;
             display: flex;
-            align-items: center;
-            padding: 120px 0 80px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(204, 255, 0, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-
-        .hero h1 {
-            font-size: clamp(32px, 5vw, 56px);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span {
-            color: var(--accent-lime);
-        }
-
-        .hero p {
-            font-size: clamp(16px, 2vw, 20px);
-            color: var(--text-gray);
-            margin-bottom: 40px;
-            max-width: 600px;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: var(--accent-lime);
-            color: var(--bg-primary);
-        }
-
-        .btn-primary:hover {
-            background: #D4FF33;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(204, 255, 0, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-white);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-lime);
-            color: var(--accent-lime);
-            transform: translateY(-2px);
-        }
-
-        /* Trust Section */
-        .trust-section {
-            padding: 80px 0;
-            background: var(--bg-secondary);
-        }
-
-        .section-title {
-            font-size: clamp(28px, 4vw, 40px);
-            font-weight: 700;
-            margin-bottom: 48px;
-            text-align: center;
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .trust-card {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 32px;
-            transition: all 0.3s;
-        }
-
-        .trust-card:hover {
-            border-color: var(--accent-lime);
-            transform: translateY(-4px);
-        }
-
-        .trust-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--accent-lime);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-
-        .trust-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .trust-card p {
-            color: var(--text-gray);
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        /* Quiz Section */
-        .quiz-section {
-            padding: 80px 0;
-            background: var(--bg-primary);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .quiz-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(204, 255, 0, 0.04) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .quiz-wrapper {
-            max-width: 720px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .quiz-intro {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .quiz-intro .quiz-tag {
-            display: inline-block;
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent-lime);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-            padding: 6px 14px;
-            border: 1px solid var(--accent-lime);
-            border-radius: 20px;
-        }
-
-        .quiz-intro h2 {
-            font-size: clamp(28px, 4vw, 40px);
-            font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .quiz-intro p {
-            color: var(--text-gray);
-            font-size: 16px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .quiz-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            position: relative;
-        }
-
-        .quiz-progress {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 32px;
-        }
-
-        .quiz-progress-bar {
-            flex: 1;
-            height: 4px;
-            background: var(--border-color);
-            border-radius: 2px;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .quiz-progress-bar.active {
-            background: var(--accent-lime);
-        }
-
-        .quiz-step {
-            display: none;
-            animation: quizFadeIn 0.4s ease-out;
-        }
-
-        .quiz-step.active {
-            display: block;
-        }
-
-        @keyframes quizFadeIn {
-            from {
-                opacity: 0;
-                transform: translateX(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .quiz-step-label {
-            font-family: 'Space Mono', monospace;
-            font-size: 13px;
-            color: var(--text-gray);
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-
-        .quiz-step-label span {
-            color: var(--accent-lime);
-        }
-
-        .quiz-question {
-            font-size: clamp(22px, 3vw, 28px);
-            font-weight: 700;
-            margin-bottom: 28px;
-            line-height: 1.2;
-            letter-spacing: -0.5px;
-        }
-
-        .quiz-options {
-            display: grid;
-            gap: 12px;
-        }
-
-        .quiz-option {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 18px 22px;
-            text-align: left;
-            color: var(--text-white);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .quiz-option:hover {
-            border-color: var(--accent-lime);
-            transform: translateX(4px);
-        }
-
-        .quiz-option.selected {
-            border-color: var(--accent-lime);
-            background: rgba(204, 255, 0, 0.08);
-            color: var(--accent-lime);
-        }
-
-        .quiz-option-arrow {
-            opacity: 0.4;
-            transition: all 0.25s;
-        }
-
-        .quiz-option:hover .quiz-option-arrow,
-        .quiz-option.selected .quiz-option-arrow {
-            opacity: 1;
-            color: var(--accent-lime);
-            transform: translateX(4px);
-        }
-
-        .quiz-result {
-            display: none;
-            text-align: center;
-            animation: quizFadeIn 0.5s ease-out;
-        }
-
-        .quiz-result.active {
-            display: block;
-        }
-
-        .quiz-result-emoji {
-            font-size: 56px;
-            margin-bottom: 16px;
-            display: inline-block;
-            animation: quizBounce 0.6s ease-out;
-        }
-
-        @keyframes quizBounce {
-            0% { transform: scale(0); }
-            60% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
-
-        .quiz-result-tag {
-            display: inline-block;
-            font-family: 'Space Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--bg-primary);
-            background: var(--accent-lime);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
-
-        .quiz-result h3 {
-            font-size: clamp(24px, 3.5vw, 32px);
-            font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .quiz-result p {
-            color: var(--text-gray);
-            font-size: 16px;
-            margin-bottom: 28px;
-            max-width: 480px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .quiz-result-actions {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .quiz-result-actions .btn {
-            padding: 14px 28px;
-            font-size: 15px;
-        }
-
-        .quiz-restart {
-            background: transparent;
-            color: var(--text-gray);
-            border: 1px solid var(--border-color);
-        }
-
-        .quiz-restart:hover {
-            color: var(--text-white);
-            border-color: var(--text-white);
-        }
-
-        /* Catalog Section */
-        .catalog-section {
-            padding: 80px 0;
-        }
-
-        .catalog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 24px;
-            margin-top: 48px;
-        }
-
-        .product-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .product-card:hover {
-            border-color: var(--accent-lime);
-            transform: translateY(-4px);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 280px;
-            background: linear-gradient(135deg, #1A1A20 0%, #2A2A32 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            color: var(--text-gray);
-            position: relative;
-        }
-
-        .product-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--accent-lime);
-            color: var(--bg-primary);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .product-info {
+            align-items: flex-start;
             padding: 20px;
         }
 
-        .product-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #1A1D24;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
         }
 
-        .product-meta {
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #D4FF00;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        .subject-card {
+            background: #0D0E12;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #2A2D34;
+        }
+
+        .subject-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .subject-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .delete-subject {
+            background: none;
+            border: none;
+            color: #FF4444;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .delete-subject:hover {
+            background: rgba(255, 68, 68, 0.1);
+        }
+
+        .grades-input {
+            width: 100%;
+            background: #1A1D24;
+            border: 1px solid #2A2D34;
+            border-radius: 12px;
+            padding: 12px;
+            color: #FFFFFF;
+            font-size: 16px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .grades-input:focus {
+            outline: none;
+            border-color: #D4FF00;
+        }
+
+        .grades-input::placeholder {
+            color: #666;
+        }
+
+        .result {
+            background: #1A1D24;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .result-label {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .result-value {
+            color: #D4FF00;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .current-grade {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .grade-5 { background: rgba(212, 255, 0, 0.15); color: #D4FF00; }
+        .grade-4 { background: rgba(0, 180, 255, 0.15); color: #4FC3FF; }
+        .grade-3 { background: rgba(255, 165, 0, 0.15); color: #FFA500; }
+        .grade-2 { background: rgba(255, 68, 68, 0.15); color: #FF4444; }
+
+        .next-goal {
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+            background: rgba(212, 255, 0, 0.08);
+            border-left: 3px solid #D4FF00;
+            color: #EEE;
+        }
+
+        .next-goal strong {
+            color: #D4FF00;
+        }
+
+        .next-goal.maxed {
+            background: rgba(212, 255, 0, 0.15);
+            border-left-color: #D4FF00;
+            color: #D4FF00;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
             margin-top: 12px;
         }
 
-        .product-price {
-            font-family: 'Space Mono', monospace;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--accent-lime);
+        .btn-primary {
+            background: #D4FF00;
+            color: #0D0E12;
         }
 
-        .product-size {
-            font-size: 14px;
-            color: var(--text-gray);
-            font-family: 'Space Mono', monospace;
+        .btn-primary:hover {
+            background: #C0E600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(212, 255, 0, 0.3);
         }
 
-        /* Modal */
+        .btn-secondary {
+            background: #2A2D34;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #3A3D44;
+        }
+
+        .btn-receipt {
+            background: #D4FF00;
+            color: #0D0E12;
+            margin-top: 8px;
+        }
+
+        .btn-receipt:hover {
+            background: #C0E600;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(212, 255, 0, 0.3);
+        }
+
+        .btn-danger {
+            background: #FF4444;
+            color: #FFFFFF;
+        }
+
+        .btn-danger:hover {
+            background: #E63939;
+        }
+
         .modal {
             display: none;
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
+            width: 100%;
+            height: 100%;
             background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            align-items: center;
+            z-index: 1000;
             justify-content: center;
+            align-items: center;
             padding: 20px;
         }
 
@@ -576,666 +235,611 @@
         }
 
         .modal-content {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            max-width: 500px;
+            background: #1A1D24;
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
             width: 100%;
-            position: relative;
-            animation: modalSlideIn 0.3s;
+            border: 1px solid #2A2D34;
         }
 
-        @keyframes modalSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #D4FF00;
+            margin-bottom: 12px;
         }
 
-        .modal-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: none;
-            border: none;
-            color: var(--text-gray);
-            font-size: 24px;
-            cursor: pointer;
-            transition: color 0.3s;
+        .modal-text {
+            color: #CCC;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
         }
 
-        .modal-close:hover {
-            color: var(--accent-lime);
+        .modal-input {
+            width: 100%;
+            background: #0D0E12;
+            border: 1px solid #2A2D34;
+            border-radius: 12px;
+            padding: 12px;
+            color: #FFFFFF;
+            font-size: 16px;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
         }
 
-        .modal h2 {
-            font-size: 28px;
+        .modal-input:focus {
+            outline: none;
+            border-color: #D4FF00;
+        }
+
+        .modal-input::placeholder {
+            color: #666;
+        }
+
+        .quick-picks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-bottom: 16px;
         }
 
-        .modal p {
-            color: var(--text-gray);
-            margin-bottom: 24px;
+        .quick-pick {
+            background: #0D0E12;
+            border: 1px solid #2A2D34;
+            color: #CCC;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .form-group {
-            margin-bottom: 20px;
+        .quick-pick:hover {
+            border-color: #D4FF00;
+            color: #D4FF00;
         }
 
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 8px;
+        .modal-actions {
+            display: flex;
+            gap: 12px;
         }
 
-        .form-group input,
-        .form-group textarea {
+        .modal-actions .btn {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .receipt-modal .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .receipt-canvas {
             width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--text-white);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 15px;
-            transition: border-color 0.3s;
+            background: #0D0E12;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border: 2px solid #D4FF00;
         }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent-lime);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
-            padding: 40px 0;
+        .empty-state {
             text-align: center;
+            padding: 40px 20px;
+            color: #666;
         }
 
-        footer p {
-            color: var(--text-gray);
-            font-size: 14px;
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
         }
 
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .scale-hint {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #0D0E12;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 11px;
+            color: #888;
+            border: 1px solid #2A2D34;
         }
 
-        .fade-in-up {
-            animation: fadeInUp 0.6s ease-out;
+        .scale-hint span {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                padding: 100px 0 60px;
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .trust-grid,
-            .catalog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-content {
-                padding: 24px;
-            }
-
-            .quiz-card {
-                padding: 28px 22px;
-            }
-
-            .quiz-option {
-                padding: 16px 18px;
-                font-size: 15px;
-            }
-
-            .quiz-result-actions {
-                flex-direction: column;
-            }
-
-            .quiz-result-actions .btn {
-                width: 100%;
-                justify-content: center;
-            }
+        .scale-hint .scale-val {
+            color: #D4FF00;
+            font-weight: 600;
+            font-size: 12px;
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">StreetDrop</div>
-                <nav>
-                    <ul class="nav-links">
-                        <li><a href="#catalog">Каталог</a></li>
-                        <li><a href="#trust">Как это работает</a></li>
-                        <li><a href="#quiz">Подбор</a></li>
-                        <li><a href="#" id="sellBtn">Продать</a></li>
-                    </ul>
-                </nav>
-            </div>
+    <div class="container">
+        <h1>📊 Вытяну ли я четверть?</h1>
+        <p class="subtitle">Рассчитай шансы и получи чек выживания</p>
+
+        <div class="scale-hint">
+            <span>2<span class="scale-val">от 2.60</span></span>
+            <span>3<span class="scale-val">от 3.60</span></span>
+            <span>4<span class="scale-val">от 4.60</span></span>
+            <span>5</span>
         </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content fade-in-up">
-                <h1>Преврати свой <span>кастом</span> в деньги</h1>
-                <p>Площадка для продажи расписанных кроссовок и апсайкла с прозрачными условиями. Безопасные сделки, честные комиссии, реальные покупатели.</p>
-                <div class="cta-buttons">
-                    <button class="btn btn-primary" id="viewDropsBtn">
-                        Смотреть свежие дропы
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                    <button class="btn btn-secondary" id="sellHeroBtn">Продать свою вещь</button>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div id="subjectsContainer"></div>
 
-    <!-- Trust Section -->
-    <section class="trust-section" id="trust">
-        <div class="container">
-            <h2 class="section-title">Почему нам доверяют</h2>
-            <div class="trust-grid">
-                <div class="trust-card">
-                    <div class="trust-icon">🔒</div>
-                    <h3>Безопасная сделка</h3>
-                    <p>Деньги продавцу переводятся только после того, как покупатель подтвердит получение и проверит вещь. Никаких рисков скама.</p>
-                </div>
-                <div class="trust-card">
-                    <div class="trust-icon">💰</div>
-                    <h3>Прозрачная комиссия</h3>
-                    <p>Калькулятор комиссии на главном экране. Сразу видно, сколько получит продавец и заплатит покупатель. Без скрытых списаний.</p>
-                </div>
-                <div class="trust-card">
-                    <div class="trust-icon">✨</div>
-                    <h3>Реальные сделки</h3>
-                    <p>Блок с недавними покупками и фото полученных товаров. Только настоящие сделки, которые нельзя удалить или накрутить.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <button class="btn btn-secondary" onclick="openAddSubjectModal()">+ Добавить предмет</button>
+    </div>
 
-    <!-- Quiz Section -->
-    <section class="quiz-section" id="quiz">
-        <div class="container">
-            <div class="quiz-wrapper">
-                <div class="quiz-intro">
-                    <span class="quiz-tag">Mini Quiz · 30 сек</span>
-                    <h2>Найди свой стиль</h2>
-                    <p>Ответь на 3 вопроса — подберём кастом, который зайдёт именно тебе.</p>
-                </div>
-
-                <div class="quiz-card">
-                    <div class="quiz-progress">
-                        <div class="quiz-progress-bar" data-step="1"></div>
-                        <div class="quiz-progress-bar" data-step="2"></div>
-                        <div class="quiz-progress-bar" data-step="3"></div>
-                    </div>
-
-                    <!-- Step 1 -->
-                    <div class="quiz-step active" data-step="1">
-                        <div class="quiz-step-label">Вопрос <span>1 / 3</span></div>
-                        <h3 class="quiz-question">Что ищешь в первую очередь?</h3>
-                        <div class="quiz-options">
-                            <button class="quiz-option" data-value="sneakers">
-                                <span>👟 Кроссовки с росписью</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="clothes">
-                                <span>👕 Одежду с характером</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="accessories">
-                                <span>🧢 Аксессуары и мелочи</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="quiz-step" data-step="2">
-                        <div class="quiz-step-label">Вопрос <span>2 / 3</span></div>
-                        <h3 class="quiz-question">Какой вайб тебе ближе?</h3>
-                        <div class="quiz-options">
-                            <button class="quiz-option" data-value="neon">
-                                <span>💥 Яркий и дерзкий</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="vintage">
-                                <span>📼 Винтаж и ретро</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="minimal">
-                                <span>⚫ Чистый минимализм</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div class="quiz-step" data-step="3">
-                        <div class="quiz-step-label">Вопрос <span>3 / 3</span></div>
-                        <h3 class="quiz-question">Сколько готов вложить?</h3>
-                        <div class="quiz-options">
-                            <button class="quiz-option" data-value="low">
-                                <span>До 3 000 ₽</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="mid">
-                                <span>3 000 — 7 000 ₽</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                            <button class="quiz-option" data-value="high">
-                                <span>От 7 000 ₽ — топ-вещи</span>
-                                <span class="quiz-option-arrow">→</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Result -->
-                    <div class="quiz-result" id="quizResult">
-                        <div class="quiz-result-emoji" id="resultEmoji">🔥</div>
-                        <div class="quiz-result-tag" id="resultTag">Твой стиль</div>
-                        <h3 id="resultTitle">Загрузка...</h3>
-                        <p id="resultDescription">...</p>
-                        <div class="quiz-result-actions">
-                            <button class="btn btn-primary" id="resultGoBtn">
-                                Смотреть подборку
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                    <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                </svg>
-                            </button>
-                            <button class="btn quiz-restart" id="resultRestartBtn">Пройти ещё раз</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Catalog Section -->
-    <section class="catalog-section" id="catalog">
-        <div class="container">
-            <h2 class="section-title">Свежие дропы</h2>
-            <div class="catalog-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        👟
-                        <div class="product-badge">1 of 1</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Кроссовки с ручной росписью "Neon Dreams"</div>
-                        <div class="product-meta">
-                            <div class="product-price">8 500 ₽</div>
-                            <div class="product-size">42</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        👖
-                        <div class="product-badge">UPCYCLE</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Перешитые джинсы с патчами "Vintage Mix"</div>
-                        <div class="product-meta">
-                            <div class="product-price">4 200 ₽</div>
-                            <div class="product-size">M</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        👕
-                        <div class="product-badge">HANDMADE</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Худи с вышивкой "Cyber Punk"</div>
-                        <div class="product-meta">
-                            <div class="product-price">6 800 ₽</div>
-                            <div class="product-size">L</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        🧢
-                        <div class="product-badge">CUSTOM</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Кепка с акриловой росписью "Street Art"</div>
-                        <div class="product-meta">
-                            <div class="product-price">2 500 ₽</div>
-                            <div class="product-size">ONE SIZE</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        👟
-                        <div class="product-badge">1 of 1</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Кроссовки "Galaxy Paint" с эффектом космоса</div>
-                        <div class="product-meta">
-                            <div class="product-price">9 200 ₽</div>
-                            <div class="product-size">43</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        🎒
-                        <div class="product-badge">UPCYCLE</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-title">Рюкзак из переработанных материалов</div>
-                        <div class="product-meta">
-                            <div class="product-price">3 800 ₽</div>
-                            <div class="product-size">ONE SIZE</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>© 2026 StreetDrop. Маркетплейс кастомного стритвира для подростков.</p>
-        </div>
-    </footer>
-
-    <!-- Modal -->
-    <div class="modal" id="sellModal">
+    <div class="modal" id="addSubjectModal">
         <div class="modal-content">
-            <button class="modal-close" id="closeModal">&times;</button>
-            <h2>Продать свою вещь</h2>
-            <p>Заполни форму, и мы поможем разместить твой кастом на площадке. Это займёт меньше минуты.</p>
-            <form id="sellForm">
-                <div class="form-group">
-                    <label for="itemName">Название вещи</label>
-                    <input type="text" id="itemName" placeholder="Например: Кроссовки с росписью" required>
-                </div>
-                <div class="form-group">
-                    <label for="itemPrice">Цена (₽)</label>
-                    <input type="number" id="itemPrice" placeholder="5000" required>
-                </div>
-                <div class="form-group">
-                    <label for="itemDescription">Описание</label>
-                    <textarea id="itemDescription" placeholder="Расскажи о своей работе..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Разместить объявление</button>
-            </form>
+            <div class="modal-title">Новый предмет</div>
+            <div class="modal-text">Введи название или выбери из списка</div>
+            <input 
+                type="text" 
+                class="modal-input" 
+                id="subjectNameInput" 
+                placeholder="Например: Физика"
+                autocomplete="off"
+            >
+            <div class="quick-picks">
+                <button class="quick-pick" onclick="pickSubject('Математика')">Математика</button>
+                <button class="quick-pick" onclick="pickSubject('Физика')">Физика</button>
+                <button class="quick-pick" onclick="pickSubject('Русский')">Русский</button>
+                <button class="quick-pick" onclick="pickSubject('Английский')">Английский</button>
+                <button class="quick-pick" onclick="pickSubject('История')">История</button>
+                <button class="quick-pick" onclick="pickSubject('Химия')">Химия</button>
+                <button class="quick-pick" onclick="pickSubject('Биология')">Биология</button>
+                <button class="quick-pick" onclick="pickSubject('Информатика')">Информатика</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeAddSubjectModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="confirmAddSubject()">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteSubjectModal">
+        <div class="modal-content">
+            <div class="modal-title">Удалить предмет?</div>
+            <div class="modal-text" id="deleteSubjectText">Все оценки будут удалены</div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeDeleteSubjectModal()">Отмена</button>
+                <button class="btn btn-danger" onclick="confirmDeleteSubject()">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal receipt-modal" id="receiptModal">
+        <div class="modal-content">
+            <canvas id="receiptCanvas" class="receipt-canvas" width="360" height="560"></canvas>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="downloadReceipt()">💾 Скачать</button>
+                <button class="btn btn-primary" onclick="closeReceipt()">Закрыть</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Smooth scroll to catalog
-        document.getElementById('viewDropsBtn').addEventListener('click', function() {
-            document.getElementById('catalog').scrollIntoView({ 
-                behavior: 'smooth',
-                block: 'start'
-            });
-        });
+        // ===== Пороги оценок =====
+        const GRADE_THRESHOLDS = [
+            { grade: 5, min: 4.60, label: 'Пятёрка', emoji: '🏆', color: '#D4FF00', class: 'grade-5' },
+            { grade: 4, min: 3.60, label: 'Четвёрка', emoji: '🎯', color: '#4FC3FF', class: 'grade-4' },
+            { grade: 3, min: 2.60, label: 'Тройка', emoji: '⚠️', color: '#FFA500', class: 'grade-3' },
+            { grade: 2, min: 0,    label: 'Двойка', emoji: '💀', color: '#FF4444', class: 'grade-2' }
+        ];
 
-        // Open modal
-        function openModal() {
-            document.getElementById('sellModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
+        function getCurrentGrade(avg) {
+            for (const t of GRADE_THRESHOLDS) {
+                if (avg >= t.min) return t;
+            }
+            return GRADE_THRESHOLDS[GRADE_THRESHOLDS.length - 1];
         }
 
-        // Close modal
-        function closeModal() {
-            document.getElementById('sellModal').classList.remove('active');
-            document.body.style.overflow = '';
+        function getNextGrade(avg) {
+            // Ищем ближайший ВЫСШИЙ балл
+            for (let i = GRADE_THRESHOLDS.length - 1; i >= 0; i--) {
+                if (avg < GRADE_THRESHOLDS[i].min) {
+                    return GRADE_THRESHOLDS[i];
+                }
+            }
+            return null; // уже максимум
         }
 
-        // Sell buttons
-        document.getElementById('sellHeroBtn').addEventListener('click', openModal);
-        document.getElementById('sellBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            openModal();
-        });
+        function calculateAverage(grades) {
+            if (grades.length === 0) return 0;
+            return grades.reduce((sum, g) => sum + g, 0) / grades.length;
+        }
 
-        // Close modal button
-        document.getElementById('closeModal').addEventListener('click', closeModal);
+        function countFivesToReach(grades, targetThreshold) {
+            if (grades.length === 0) {
+                // Чтобы с нуля достичь порога — нужны только пятёрки
+                // Порог = 5n/n = 5, но реально нужно чтобы avg >= threshold
+                // Минимум одна пятёрка даст avg=5, что всегда >= threshold
+                return targetThreshold <= 5 ? 1 : -1;
+            }
+            const currentSum = grades.reduce((sum, g) => sum + g, 0);
+            const count = grades.length;
+            // currentSum + 5n >= threshold * (count + n)
+            // n(5 - threshold) >= threshold*count - currentSum
+            const needed = Math.ceil((targetThreshold * count - currentSum) / (5 - targetThreshold));
+            return Math.max(0, needed);
+        }
 
-        // Close modal on outside click
-        document.getElementById('sellModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
+        function buildGoalMessage(avg, grades) {
+            const current = getCurrentGrade(avg);
+            const next = getNextGrade(avg);
+
+            if (!next) {
+                return {
+                    html: `<strong>${current.emoji} Ты на максимуме!</strong> Держи планку — ты молодец.`,
+                    plain: `${current.emoji} Ты на максимуме! Держи планку.`,
+                    maxed: true
+                };
+            }
+
+            const fivesNeeded = countFivesToReach(grades, next.min);
+            const diff = (next.min - avg).toFixed(2);
+
+            let verb = '';
+            if (fivesNeeded === 0) verb = 'Ты уже на грани!';
+            else if (fivesNeeded === 1) verb = 'Нужна <strong>1 пятёрка</strong>';
+            else if (fivesNeeded <= 4) verb = `Нужно <strong>${fivesNeeded} пятёрок</strong>`;
+            else verb = `Нужно <strong>${fivesNeeded} пятёрок</strong> (амбициозно!)`;
+
+            return {
+                html: `${verb} — и будет <strong>${next.label}</strong>. До неё ещё ${diff} балла.`,
+                plain: `${fivesNeeded === 1 ? 'Нужна 1 пятёрка' : 'Нужно ' + fivesNeeded + ' пятёрок'} — и будет ${next.label}. До неё ещё ${diff} балла.`,
+                maxed: false
+            };
+        }
+
+        // ===== Данные =====
+        let subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+        let pendingDeleteId = null;
+
+        function saveData() {
+            localStorage.setItem('subjects', JSON.stringify(subjects));
+        }
+
+        // ===== Модалки =====
+        function openAddSubjectModal() {
+            const modal = document.getElementById('addSubjectModal');
+            modal.classList.add('active');
+            const input = document.getElementById('subjectNameInput');
+            input.value = '';
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closeAddSubjectModal() {
+            document.getElementById('addSubjectModal').classList.remove('active');
+        }
+
+        function pickSubject(name) {
+            document.getElementById('subjectNameInput').value = name;
+            document.getElementById('subjectNameInput').focus();
+        }
+
+        function confirmAddSubject() {
+            const input = document.getElementById('subjectNameInput');
+            const name = input.value.trim();
+            if (!name) {
+                input.style.borderColor = '#FF4444';
+                setTimeout(() => input.style.borderColor = '#2A2D34', 1000);
+                return;
+            }
+            subjects.push({ id: Date.now(), name: name, grades: [] });
+            saveData();
+            closeAddSubjectModal();
+            render();
+        }
+
+        document.getElementById('subjectNameInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmAddSubject();
             }
         });
 
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
+        function openDeleteSubjectModal(id) {
+            const subject = subjects.find(s => s.id === id);
+            if (!subject) return;
+            pendingDeleteId = id;
+            document.getElementById('deleteSubjectText').textContent = 
+                `Предмет «${subject.name}» и все его оценки будут удалены`;
+            document.getElementById('deleteSubjectModal').classList.add('active');
+        }
+
+        function closeDeleteSubjectModal() {
+            document.getElementById('deleteSubjectModal').classList.remove('active');
+            pendingDeleteId = null;
+        }
+
+        function confirmDeleteSubject() {
+            if (pendingDeleteId !== null) {
+                subjects = subjects.filter(s => s.id !== pendingDeleteId);
+                saveData();
+                closeDeleteSubjectModal();
+                render();
             }
-        });
+        }
 
-        // Form submission
-        document.getElementById('sellForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const itemName = document.getElementById('itemName').value;
-            const itemPrice = document.getElementById('itemPrice').value;
-            
-            alert(`Отлично! Твоя вещь "${itemName}" за ${itemPrice}₽ скоро появится на площадке.\n\nЭто демонстрационная версия. В реальном приложении здесь будет загрузка фото и публикация.`);
-            
-            closeModal();
-            this.reset();
-        });
+        // ===== Ввод оценок =====
+        function handleGradesInput(id, value) {
+            const subject = subjects.find(s => s.id === id);
+            if (!subject) return;
+            const grades = value.split(/[,\s]+/)
+                .map(g => g.trim())
+                .filter(g => g !== '')
+                .map(g => parseInt(g))
+                .filter(g => g >= 1 && g <= 5);
+            subject.grades = grades;
+            saveData();
+            updateSubjectResult(id);
+        }
 
-        // Product card click (demo)
-        document.querySelectorAll('.product-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const title = this.querySelector('.product-title').textContent;
-                alert(`Страница товара "${title}"\n\nЭто демонстрационная версия. В реальном приложении здесь будут детали товара, фото и возможность купить.`);
+        function updateSubjectResult(id) {
+            const subject = subjects.find(s => s.id === id);
+            if (!subject) return;
+            const resultEl = document.getElementById(`result-${id}`);
+            const receiptBtn = document.getElementById(`receipt-btn-${id}`);
+            if (!resultEl) return;
+
+            if (subject.grades.length === 0) {
+                resultEl.innerHTML = '';
+                if (receiptBtn) receiptBtn.style.display = 'none';
+                return;
+            }
+
+            const avg = calculateAverage(subject.grades);
+            const current = getCurrentGrade(avg);
+            const goal = buildGoalMessage(avg, subject.grades);
+
+            resultEl.innerHTML = `
+                <div class="result">
+                    <div class="result-top">
+                        <div class="result-label">Средний балл</div>
+                        <div class="result-value">${avg.toFixed(2)}</div>
+                    </div>
+                    <div class="current-grade ${current.class}">
+                        Сейчас: ${current.emoji} ${current.label}
+                    </div>
+                    <div class="next-goal ${goal.maxed ? 'maxed' : ''}">
+                        ${goal.html}
+                    </div>
+                </div>
+            `;
+            if (receiptBtn) receiptBtn.style.display = 'block';
+        }
+
+        // ===== Рендер =====
+        function render() {
+            const container = document.getElementById('subjectsContainer');
+            
+            if (subjects.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📚</div>
+                        <p>Добавь первый предмет,<br>чтобы начать расчёт</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = subjects.map(subject => {
+                const avg = calculateAverage(subject.grades);
+                const hasGrades = subject.grades.length > 0;
+                let resultHtml = '';
+                
+                if (hasGrades) {
+                    const current = getCurrentGrade(avg);
+                    const goal = buildGoalMessage(avg, subject.grades);
+                    resultHtml = `
+                        <div class="result">
+                            <div class="result-top">
+                                <div class="result-label">Средний балл</div>
+                                <div class="result-value">${avg.toFixed(2)}</div>
+                            </div>
+                            <div class="current-grade ${current.class}">
+                                Сейчас: ${current.emoji} ${current.label}
+                            </div>
+                            <div class="next-goal ${goal.maxed ? 'maxed' : ''}">
+                                ${goal.html}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="subject-card">
+                        <div class="subject-header">
+                            <div class="subject-name">${escapeHtml(subject.name)}</div>
+                            <button class="delete-subject" onclick="openDeleteSubjectModal(${subject.id})">×</button>
+                        </div>
+                        <input 
+                            type="text" 
+                            class="grades-input" 
+                            placeholder="Оценки через пробел: 3 4 3 2"
+                            value="${subject.grades.join(' ')}"
+                            oninput="handleGradesInput(${subject.id}, this.value)"
+                        >
+                        <div id="result-${subject.id}">${resultHtml}</div>
+                        <button 
+                            id="receipt-btn-${subject.id}"
+                            class="btn btn-receipt" 
+                            onclick="generateReceipt()"
+                            style="display: ${hasGrades ? 'block' : 'none'}"
+                        >🧾 Получить чек выживания</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ===== Чек =====
+        function generateReceipt() {
+            const canvas = document.getElementById('receiptCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#0D0E12';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Заголовок
+            ctx.fillStyle = '#D4FF00';
+            ctx.font = 'bold 24px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ЧЕК ВЫЖИВАНИЯ', canvas.width / 2, 40);
+            
+            ctx.strokeStyle = '#2A2D34';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(20, 58);
+            ctx.lineTo(canvas.width - 20, 58);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            ctx.fillStyle = '#888';
+            ctx.font = '13px -apple-system, sans-serif';
+            const date = new Date().toLocaleDateString('ru-RU');
+            ctx.fillText(date, canvas.width / 2, 80);
+            
+            let yPos = 115;
+            const filledSubjects = subjects.filter(s => s.grades.length > 0);
+            
+            filledSubjects.forEach(subject => {
+                const avg = calculateAverage(subject.grades);
+                const current = getCurrentGrade(avg);
+                const goal = buildGoalMessage(avg, subject.grades);
+                
+                // Предмет
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 16px -apple-system, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(subject.name, 30, yPos);
+                
+                // Балл
+                ctx.fillStyle = current.color;
+                ctx.font = 'bold 16px -apple-system, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(avg.toFixed(2), canvas.width - 30, yPos);
+                
+                yPos += 22;
+                
+                // Текущая оценка
+                ctx.fillStyle = current.color;
+                ctx.font = '13px -apple-system, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${current.emoji} Сейчас: ${current.label}`, 30, yPos);
+                
+                yPos += 20;
+                
+                // Цель
+                ctx.fillStyle = '#AAA';
+                ctx.font = '12px -apple-system, sans-serif';
+                ctx.fillText(goal.plain, 30, yPos);
+                
+                yPos += 28;
+                
+                // Тонкая линия между предметами
+                ctx.strokeStyle = '#2A2D34';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([2, 3]);
+                ctx.beginPath();
+                ctx.moveTo(30, yPos - 10);
+                ctx.lineTo(canvas.width - 30, yPos - 10);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                yPos += 8;
             });
-        });
+            
+            // Разделитель
+            ctx.strokeStyle = '#D4FF00';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(20, yPos);
+            ctx.lineTo(canvas.width - 20, yPos);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            yPos += 30;
+            
+            // Итог
+            const totalSubjects = filledSubjects.length;
+            const avgAll = totalSubjects > 0 
+                ? filledSubjects.reduce((sum, s) => sum + calculateAverage(s.grades), 0) / totalSubjects 
+                : 0;
+            const overallGrade = getCurrentGrade(avgAll);
+            
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 14px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`ПРЕДМЕТОВ: ${totalSubjects}`, canvas.width / 2, yPos);
+            
+            yPos += 28;
+            ctx.fillStyle = '#D4FF00';
+            ctx.font = 'bold 26px -apple-system, sans-serif';
+            ctx.fillText(avgAll.toFixed(2), canvas.width / 2, yPos);
+            
+            yPos += 22;
+            ctx.fillStyle = overallGrade.color;
+            ctx.font = 'bold 14px -apple-system, sans-serif';
+            ctx.fillText(`${overallGrade.emoji} ОБЩАЯ: ${overallGrade.label.toUpperCase()}`, canvas.width / 2, yPos);
+            
+            yPos += 40;
+            
+            // Мотивационная фраза
+            ctx.fillStyle = '#888';
+            ctx.font = 'italic 13px -apple-system, sans-serif';
+            const phrases = [
+                'Не сдавайся! 💪',
+                'Ты сможешь! 🚀',
+                'Держись! 🎯',
+                'Всё в твоих руках! ✨',
+                'Следующая оценка — решающая 🔥'
+            ];
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            ctx.fillText(randomPhrase, canvas.width / 2, yPos);
+            
+            document.getElementById('receiptModal').classList.add('active');
+        }
 
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        function downloadReceipt() {
+            const canvas = document.getElementById('receiptCanvas');
+            const link = document.createElement('a');
+            link.download = 'чек-выживания.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+        function closeReceipt() {
+            document.getElementById('receiptModal').classList.remove('active');
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    pendingDeleteId = null;
                 }
             });
-        }, observerOptions);
-
-        // Observe trust cards and product cards
-        document.querySelectorAll('.trust-card, .product-card').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s, transform 0.6s';
-            observer.observe(el);
         });
 
-        // ===== QUIZ LOGIC =====
-        const quizData = {
-            steps: document.querySelectorAll('.quiz-step'),
-            progressBars: document.querySelectorAll('.quiz-progress-bar'),
-            result: document.getElementById('quizResult'),
-            answers: {},
-            currentStep: 1,
-            totalSteps: 3
-        };
-
-        // Результаты квиза — 4 типа подборок
-        const quizResults = {
-            neon: {
-                emoji: '💥',
-                tag: 'Neon Vibes',
-                title: 'Твой стиль — яркий и дерзкий',
-                description: 'Тебе подойдут кастомы с кислотной росписью, неоновыми деталями и смелыми принтами. Смотри подборку «Neon Dreams».'
-            },
-            vintage: {
-                emoji: '📼',
-                tag: 'Vintage Soul',
-                title: 'Твой стиль — винтаж и ретро',
-                description: 'Тебе зайдут перешитые джинсы, патчи и вещи с историей. Смотри подборку «Vintage Mix».'
-            },
-            minimal: {
-                emoji: '⚫',
-                tag: 'Clean Cut',
-                title: 'Твой стиль — чистый минимализм',
-                description: 'Тебе подойдут вещи с аккуратной вышивкой, монохромной росписью и лаконичным кроем. Смотри подборку «Cyber Minimal».'
-            },
-            fullDrip: {
-                emoji: '🔥',
-                tag: 'Full Drip',
-                title: 'Твой стиль — топ-кастом',
-                description: 'Тебе нужны эксклюзивные вещи 1-of-1 от лучших авторов. Смотри подборку «Premium Drops».'
-            }
-        };
-
-        function updateProgress() {
-            quizData.progressBars.forEach((bar, index) => {
-                if (index < quizData.currentStep) {
-                    bar.classList.add('active');
-                } else {
-                    bar.classList.remove('active');
-                }
-            });
-        }
-
-        function goToStep(step) {
-            quizData.steps.forEach(s => s.classList.remove('active'));
-            const target = document.querySelector(`.quiz-step[data-step="${step}"]`);
-            if (target) {
-                target.classList.add('active');
-                quizData.currentStep = step;
-                updateProgress();
-            }
-        }
-
-        function showResult() {
-            // Определяем результат по ответам
-            let resultKey = 'fullDrip';
-            
-            if (quizData.answers[2]) {
-                resultKey = quizData.answers[2]; // стиль — главный фактор
-            }
-            
-            // Если бюджет высокий — переопределяем на premium
-            if (quizData.answers[3] === 'high') {
-                resultKey = 'fullDrip';
-            }
-
-            const result = quizResults[resultKey];
-            document.getElementById('resultEmoji').textContent = result.emoji;
-            document.getElementById('resultTag').textContent = result.tag;
-            document.getElementById('resultTitle').textContent = result.title;
-            document.getElementById('resultDescription').textContent = result.description;
-
-            quizData.steps.forEach(s => s.classList.remove('active'));
-            quizData.result.classList.add('active');
-            
-            // Все прогресс-бары активны
-            quizData.progressBars.forEach(bar => bar.classList.add('active'));
-        }
-
-        function resetQuiz() {
-            quizData.answers = {};
-            quizData.currentStep = 1;
-            quizData.result.classList.remove('active');
-            
-            // Сбрасываем выбранные опции
-            document.querySelectorAll('.quiz-option').forEach(opt => {
-                opt.classList.remove('selected');
-            });
-            
-            goToStep(1);
-        }
-
-        // Обработка кликов по опциям
-        document.querySelectorAll('.quiz-step').forEach(step => {
-            const stepNum = parseInt(step.dataset.step);
-            
-            step.querySelectorAll('.quiz-option').forEach(option => {
-                option.addEventListener('click', function() {
-                    const value = this.dataset.value;
-                    quizData.answers[stepNum] = value;
-
-                    // Визуально выделяем выбор
-                    step.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
-                    this.classList.add('selected');
-
-                    // Переход к следующему шагу с задержкой
-                    setTimeout(() => {
-                        if (stepNum < quizData.totalSteps) {
-                            goToStep(stepNum + 1);
-                        } else {
-                            showResult();
-                        }
-                    }, 350);
-                });
-            });
-        });
-
-        // Кнопка "Смотреть подборку" — скролл к каталогу
-        document.getElementById('resultGoBtn').addEventListener('click', function() {
-            document.getElementById('catalog').scrollIntoView({ 
-                behavior: 'smooth',
-                block: 'start'
-            });
-        });
-
-        // Кнопка "Пройти ещё раз"
-        document.getElementById('resultRestartBtn').addEventListener('click', resetQuiz);
-
-        // Инициализация прогресса
-        updateProgress();
+        render();
     </script>
 </body>
 </html>
